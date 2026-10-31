@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#071526" />
   <title>IFK Bankeryd – Programblad</title>
-  <meta name="description" content="Ladda ner IFK Bankeryds aktuella programblad." />
+  <meta name="description" content="Programblad för USM F16 steg 2 och arkiv med tidigare turneringar hos IFK Bankeryd Handboll." />
   <style>
     :root{
       --navy:#071526;
@@ -136,6 +136,13 @@
       .mobile-note{display:block!important;padding:24px;color:#c7d8e7;text-align:center}
     }
     .mobile-note{display:none}
+    [hidden]{display:none!important}
+    #event-title{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 12px}
+    #pending{margin-bottom:20px}
+    details{margin-top:22px} summary{cursor:pointer;padding:14px 0;font-weight:700}
+    :focus-visible{outline:3px solid #b9d7ff;outline-offset:5px}
+    .info p{line-height:1.6} .info h3{font-size:1.6rem;margin:14px 0}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
   </style>
 </head>
 <body>
@@ -151,60 +158,53 @@
     <main>
       <div class="hero">
         <div>
-          <div class="eyebrow">Matchdag</div>
+          <div class="eyebrow">Kommande turnering</div>
           <h1>Program<span>blad</span></h1>
-          <p class="lead">
-            Här hittar du IFK Bankeryds aktuella programblad. Läs det direkt på sidan
-            eller ladda ner PDF-filen till mobilen.
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="programblad.pdf" download>⬇ Ladda ner programblad</a>
-            <a class="btn secondary" href="#las">Läs på sidan</a>
-          </div>
+          <h2 id="event-title">USM F16 steg 2</h2>
+          <p class="lead" id="event-details">IFK Bankeryd Handboll</p>
+          <div class="info" id="pending"><b>Programblad kommer snart</b><span>Programbladet för USM F16 steg 2 är ännu inte publicerat. Välkommen tillbaka på samma adress.</span></div>
+          <div class="actions" id="current-actions" hidden></div>
         </div>
-
         <aside class="qr-card">
-          <h2>Skanna och öppna</h2>
-          <p>QR-koden skapas automatiskt från webbsidans adress när sidan är publicerad.</p>
-          <div id="qrcode" aria-label="QR-kod till denna sida"></div>
+          <h2>Samma QR-kod – varje turnering</h2>
+          <p>Skanna för att hitta kommande programblad och tidigare turneringar.</p>
+          <div id="qrcode" aria-label="QR-kod till programbladssidan"></div>
           <div class="small" id="qrstatus">QR-kod laddas…</div>
         </aside>
       </div>
-
-      <section id="las">
-        <div class="section-title">
-          <h2>Läs programbladet</h2>
-          <p>På dator kan PDF:en visas direkt här. På mobilen använder du nedladdningsknappen ovan.</p>
+      <section id="current-preview" hidden aria-labelledby="current-heading">
+        <div class="section-title"><h2 id="current-heading">Läs programbladet</h2></div>
+        <div class="preview" id="current-reader"></div>
+      </section>
+      <section aria-labelledby="archive-heading">
+        <div class="section-title"><h2 id="archive-heading">Tidigare turneringar</h2><p>Arkiverade programblad gäller den turnering och det datum som anges.</p></div>
+        <div id="archive">
+          <article class="info">
+            <p class="eyebrow">Tidigare turnering</p>
+            <h3>USM F14 steg 1</h3>
+            <p>17–18 oktober 2026 · Djupadalshallen</p>
+            <p>Programblad uppdaterat 18 oktober 2026.</p>
+            <div class="actions">
+              <a class="btn secondary" href="arkiv/usm-f14-steg-1-2026.pdf" target="_blank" rel="noopener">Öppna PDF · F14</a>
+              <a class="btn primary" href="arkiv/usm-f14-steg-1-2026.pdf" download>Ladda ner PDF · F14</a>
+            </div>
+            <details><summary>Läs USM F14 steg 1 på sidan</summary><iframe loading="lazy" src="arkiv/usm-f14-steg-1-2026.pdf#view=FitH" title="Tidigare programblad: USM F14 steg 1, 17–18 oktober 2026"></iframe><p class="mobile-note">På mindre skärmar: använd Öppna PDF ovan.</p></details>
+          </article>
         </div>
-        <div class="preview">
-          <div class="preview-bar">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <span>programblad.pdf</span>
-          </div>
-          <iframe src="programblad.pdf#view=FitH" title="IFK Bankeryd programblad"></iframe>
-          <div class="mobile-note">
-            PDF-förhandsvisningen är dold på mindre skärmar.<br><br>
-            <a class="btn primary" href="programblad.pdf">Öppna programbladet</a>
-          </div>
-        </div>
-
-        <div class="info-grid">
-          <div class="info"><b>Enkel QR-kod</b><span>QR-koden pekar alltid på den publicerade sidan.</span></div>
-          <div class="info"><b>Byt programblad</b><span>Ersätt bara filen <code>programblad.pdf</code>. QR-koden behöver inte ändras.</span></div>
-          <div class="info"><b>Mobilanpassad</b><span>Sidan är byggd för att fungera bra på telefon, surfplatta och dator.</span></div>
-        </div>
+        <noscript><p>JavaScript behövs för att visa nya programblad. Tidigare programblad kan öppnas med länkarna ovan.</p></noscript>
       </section>
     </main>
-
     <footer>© IFK Bankeryd Handboll · Programblad</footer>
   </div>
 
+  <script src="turneringar.js"></script>
+  <script src="programblad.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script>
     (function(){
       const box = document.getElementById("qrcode");
       const status = document.getElementById("qrstatus");
-      const url = window.location.href.split("#")[0];
+      const url = "https://tunnisa.github.io/ifk-bankeryd-programblad/";
       if (location.protocol === "file:") {
         status.textContent = "Publicera sidan på nätet för att få en användbar QR-kod.";
       } else {
