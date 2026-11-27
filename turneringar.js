@@ -3,9 +3,9 @@
 window.PROGRAMBLAD = {
   current: {
     title: "USM F16 steg 2",
-    details: "IFK Bankeryd Handboll",
-    pdf: null,
-    version: ""
+    details: "28–29 november 2026 · Attarpshallen A",
+    pdf: "programblad.pdf",
+    version: "2026-11-27-d60851eb"
   },
   archive: [
     {
